@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LURAAX - Automation & Instrumentation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #1a1a2e; overflow-x: hidden; }
+
+        html { scroll-behavior: smooth; }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(10, 10, 30, 0.92); backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 0 40px; height: 70px; display: flex; align-items: center; justify-content: space-between;
+        }
+        nav .logo { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: #fff; }
+        nav .logo span { color: #f04c4c; }
+        nav ul { list-style: none; display: flex; gap: 35px; align-items: center; }
+        nav a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        nav a:hover { color: #f04c4c; }
+        .nav-cta { background: #f04c4c; color: #fff !important; padding: 10px 24px; border-radius: 6px; }
+        .nav-cta:hover { background: #d03a3a !important; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 26px; height: 2px; background: #fff; border-radius: 2px; }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; position: relative;
+            background: linear-gradient(135deg, #0a0a1e 0%, #12123a 50%, #1a1a4e 100%);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; right: -20%; width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(240,76,76,0.12) 0%, transparent 70%);
+            border-radius: 50%; animation: float 8s ease-in-out infinite;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: -30%; left: -10%; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(240,76,76,0.08) 0%, transparent 70%);
+            border-radius: 50%; animation: float 10s ease-in-out infinite reverse;
+        }
+        @keyframes float { 0%,100% { transform: translate(0,0); } 50% { transform: translate(30px,-30px); } }
+
+        .hero .container { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; max-width: 1300px; margin: 0 auto; padding: 0 40px; width: 100%; }
+        .hero-left h1 { font-size: 54px; font-weight: 800; color: #fff; line-height: 1.15; }
+        .hero-left h1 span { color: #f04c4c; }
+        .hero-left .tagline { color: rgba(255,255,255,0.6); font-size: 18px; margin: 20px 0; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; }
+        .hero-left p { color: rgba(255,255,255,0.7); font-size: 17px; line-height: 1.8; margin-bottom: 35px; max-width: 540px; }
+        .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary { background: #f04c4c; color: #fff; padding: 15px 36px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; transition: 0.3s; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary:hover { background: #d03a3a; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(240,76,76,0.3); }
+        .btn-outline { border: 2px solid rgba(255,255,255,0.3); color: #fff; padding: 13px 36px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; transition: 0.3s; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-outline:hover { border-color: #f04c4c; background: rgba(240,76,76,0.1); }
+
+        .hero-right { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .hero-stat {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+            padding: 28px 24px; border-radius: 12px; backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+        .hero-stat:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); }
+        .hero-stat .num { font-size: 36px; font-weight: 800; color: #f04c4c; }
+        .hero-stat .label { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* ── SECTION COMMON ── */
+        section { padding: 100px 0; }
+        .section-label { text-align: center; color: #f04c4c; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; font-size: 13px; margin-bottom: 8px; }
+        .section-title { text-align: center; font-size: 38px; font-weight: 800; color: #0a0a1e; margin-bottom: 16px; }
+        .section-sub { text-align: center; color: #666; font-size: 17px; max-width: 600px; margin: 0 auto 56px; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 40px; }
+
+        /* ── EXPERTISE ── */
+        #expertise { background: #f8f9fc; }
+        .expertise-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .expertise-card {
+            background: #fff; border-radius: 14px; padding: 36px 28px; text-align: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.04); transition: 0.4s; border: 1px solid #eee;
+            position: relative; overflow: hidden;
+        }
+        .expertise-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: #f04c4c; transform: scaleX(0); transition: 0.4s; transform-origin: left;
+        }
+        .expertise-card:hover::before { transform: scaleX(1); }
+        .expertise-card:hover { transform: translateY(-8px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+        .expertise-card .icon { font-size: 40px; color: #f04c4c; margin-bottom: 16px; }
+        .expertise-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+        .expertise-card p { font-size: 14px; color: #777; line-height: 1.6; }
+
+        /* ── SERVICES ── */
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .service-card {
+            background: #fff; border-radius: 14px; padding: 32px 28px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.04); border: 1px solid #eee;
+            transition: 0.4s; position: relative;
+        }
+        .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+        .service-card .icon { width: 50px; height: 50px; background: rgba(240,76,76,0.08); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #f04c4c; margin-bottom: 16px; }
+        .service-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+        .service-card p { font-size: 14px; color: #777; line-height: 1.7; }
+
+        /* ── MANPOWER ── */
+        #manpower {
+            background: linear-gradient(135deg, #0a0a1e 0%, #12123a 100%);
+            color: #fff; position: relative; overflow: hidden;
+        }
+        #manpower::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 400px; height: 100%;
+            background: radial-gradient(ellipse, rgba(240,76,76,0.08) 0%, transparent 70%);
+        }
+        .manpower-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+        .manpower-left h2 { font-size: 38px; font-weight: 800; margin-bottom: 20px; }
+        .manpower-left h2 span { color: #f04c4c; }
+        .manpower-left p { color: rgba(255,255,255,0.7); font-size: 16px; line-height: 1.8; margin-bottom: 30px; }
+        .manpower-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .manpower-feat { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.85); font-size: 15px; }
+        .manpower-feat i { color: #f04c4c; font-size: 16px; }
+        .manpower-right { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .manpower-stat {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+            padding: 30px; border-radius: 14px; text-align: center;
+        }
+        .manpower-stat .num { font-size: 40px; font-weight: 800; color: #f04c4c; }
+        .manpower-stat .label { font-size: 13px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+        /* ── ABOUT ── */
+        #about { background: #fff; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-left h2 { font-size: 36px; font-weight: 800; margin-bottom: 20px; }
+        .about-left h2 span { color: #f04c4c; }
+        .about-left p { color: #666; font-size: 16px; line-height: 1.8; margin-bottom: 16px; }
+        .about-right { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .about-stat { background: #f8f9fc; padding: 30px; border-radius: 14px; text-align: center; }
+        .about-stat .num { font-size: 38px; font-weight: 800; color: #f04c4c; }
+        .about-stat .label { color: #888; font-size: 14px; margin-top: 4px; }
+
+        /* ── CONTACT ── */
+        #contact { background: #f8f9fc; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .contact-info h3 { font-size: 22px; margin-bottom: 24px; }
+        .contact-item { display: flex; gap: 16px; margin-bottom: 20px; }
+        .contact-item .icon { width: 48px; height: 48px; background: rgba(240,76,76,0.08); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #f04c4c; font-size: 18px; flex-shrink: 0; }
+        .contact-item .text h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+        .contact-item .text p { color: #777; font-size: 15px; }
+        .contact-form { background: #fff; padding: 40px; border-radius: 16px; box-shadow: 0 4px 30px rgba(0,0,0,0.04); }
+        .contact-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .contact-form input, .contact-form textarea, .contact-form select {
+            width: 100%; padding: 14px 16px; border: 1px solid #e0e0e0; border-radius: 8px;
+            font-size: 15px; font-family: inherit; margin-bottom: 16px; transition: 0.3s; background: #fafafa;
+        }
+        .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: #f04c4c; box-shadow: 0 0 0 3px rgba(240,76,76,0.1); }
+        .contact-form textarea { height: 140px; resize: vertical; }
+
+        /* ── FOOTER ── */
+        footer { background: #0a0a1e; color: rgba(255,255,255,0.6); padding: 50px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-brand h3 { color: #fff; font-size: 24px; margin-bottom: 12px; }
+        .footer-brand h3 span { color: #f04c4c; }
+        .footer-brand p { font-size: 14px; line-height: 1.7; }
+        .footer-col h4 { color: #fff; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 18px; }
+        .footer-col a { display: block; color: rgba(255,255,255,0.5); text-decoration: none; font-size: 14px; margin-bottom: 10px; transition: 0.3s; }
+        .footer-col a:hover { color: #f04c4c; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); margin-top: 40px; padding-top: 24px; text-align: center; font-size: 14px; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .hero .container { grid-template-columns: 1fr; text-align: center; }
+            .hero-left p { margin: 0 auto 35px; }
+            .hero-btns { justify-content: center; }
+            .expertise-grid { grid-template-columns: repeat(2, 1fr); }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .manpower-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .about-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 0 20px; }
+            nav ul { display: none; position: absolute; top: 70px; left: 0; right: 0; background: rgba(10,10,30,0.98); flex-direction: column; padding: 20px; gap: 16px; }
+            nav ul.open { display: flex; }
+            .hamburger { display: flex; }
+            .hero-left h1 { font-size: 34px; }
+            .hero-right, .manpower-right, .about-right { grid-template-columns: 1fr; }
+            .expertise-grid, .services-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .contact-form .form-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .manpower-features { grid-template-columns: 1fr; }
+            section { padding: 60px 0; }
+            .section-title { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+    <div class="logo"><span>LUR</span>AAX</div>
+    <ul id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#manpower">Manpower</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.getElementById('navMenu').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-left">
+            <div class="tagline">Engineering Excellence</div>
+            <h1>Automation & Instrumentation<br><span>Solutions Worldwide</span></h1>
+            <p>Specialized in Substation automation, Oil & Gas, Water Treatment, and Paint Industries — delivering end-to-end control system engineering, PLC/SCADA/DCS solutions, commissioning, and technical manpower supply.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn-primary"><i class="fas fa-arrow-right"></i> Get a Quote</a>
+                <a href="#services" class="btn-outline"><i class="fas fa-cogs"></i> Our Services</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-stat"><div class="num">50+</div><div class="label">Projects Delivered</div></div>
+            <div class="hero-stat"><div class="num">10+</div><div class="label">Years Experience</div></div>
+            <div class="hero-stat"><div class="num">8</div><div class="label">Industry Verticals</div></div>
+            <div class="hero-stat"><div class="num">100%</div><div class="label">Client Satisfaction</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── EXPERTISE ─── -->
+<section id="expertise">
+    <div class="container">
+        <div class="section-label">Our Expertise</div>
+        <h2 class="section-title">Industries We Serve</h2>
+        <p class="section-sub">Deep domain expertise across critical industrial sectors</p>
+        <div class="expertise-grid">
+            <div class="expertise-card">
+                <div class="icon"><i class="fas fa-bolt"></i></div>
+                <h3>Substation</h3>
+                <p>IEC 61850 automation, RTU/SCADA integration, protection relays, bay controllers, and remote monitoring solutions.</p>
+            </div>
+            <div class="expertise-card">
+                <div class="icon"><i class="fas fa-oil-well"></i></div>
+                <h3>Oil & Gas</h3>
+                <p>Upstream, midstream and downstream automation — pipeline SCADA, tank farm automation, and safety systems.</p>
+            </div>
+            <div class="expertise-card">
+                <div class="icon"><i class="fas fa-water"></i></div>
+                <h3>Water Treatment</h3>
+                <p>WTP/WWTP automation, pump station control, filtration systems, chemical dosing, and remote telemetry.</p>
+            </div>
+            <div class="expertise-card">
+                <div class="icon"><i class="fas fa-paint-roller"></i></div>
+                <h3>Paint Industries</h3>
+                <p>Batch processing, mixing automation, conveyor control, oven temperature control, and material handling.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+    <div class="container">
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-sub">Complete automation solutions from concept to commissioning</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="icon"><i class="fas fa-microchip"></i></div>
+                <h3>PLC Programming</h3>
+                <p>Siemens (TIA Portal, Step 7), Allen Bradley, Mitsubishi, Schneider, Omron — from simple logic to complex process control.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon"><i class="fas fa-desktop"></i></div>
+                <h3>SCADA / HMI Development</h3>
+                <p>WinCC, FactoryTalk, Ignition, Wonderware — custom screens, alarm management, trending, reporting, and remote access.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon"><i class="fas fa-server"></i></div>
+                <h3>DCS Engineering</h3>
+                <p>Emerson DeltaV, Honeywell Experion, Yokogawa CENTUM VP — system configuration, migration, and lifecycle support.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon"><i class="fas fa-ruler-combined"></i></div>
+                <h3>Instrumentation Design</h3>
+                <p>Loop diagrams, instrument datasheets, IO lists, cable schedules, hook-up drawings — fully compliant with ISA standards.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon"><i class="fas fa-toolbox"></i></div>
+                <h3>Control Panel Design</h3>
+                <p>Panel layouts, schematics, wiring diagrams, BOM — engineered for UL / IEC / ATEX compliance.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon"><i class="fas fa-sliders-h"></i></div>
+                <h3>Process Control Tuning</h3>
+                <p>PID tuning, loop optimization, advanced process control (APC), and model predictive control (MPC).</p>
+            </div>
+            <div class="service-card">
+                <div class="icon"><i class="fas fa-network-wired"></i></div>
+                <h3>Industrial Networking</h3>
+                <p>Profibus, Profinet, Modbus, Ethernet/IP, OPC UA, MQTT — network design, configuration, and troubleshooting.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon"><i class="fas fa-plug"></i></div>
+                <h3>Substation Automation</h3>
+                <p>RTU/SCADA integration, IEC 61850 goose messaging, protection relay configuration, substation HMI, and energy management.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon"><i class="fas fa-hard-hat"></i></div>
+                <h3>Commissioning & Support</h3>
+                <p>FAT/SAT, loop checking, site startup, troubleshooting, and operator training — remote or on-site worldwide.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── MANPOWER ─── -->
+<section id="manpower">
+    <div class="container">
+        <div class="manpower-grid">
+            <div class="manpower-left">
+                <div class="section-label" style="text-align:left; color:#f04c4c;">Manpower Supply</div>
+                <h2>Qualified Engineering <span>Personnel</span> On Demand</h2>
+                <p>We maintain a pool of experienced substation testing engineers and technical specialists available for deployment worldwide — short-term or long-term, for commissioning, maintenance, and project support.</p>
+                <div class="manpower-features">
+                    <div class="manpower-feat"><i class="fas fa-check-circle"></i> Substation Testing Engineers</div>
+                    <div class="manpower-feat"><i class="fas fa-check-circle"></i> Commissioning Specialists</div>
+                    <div class="manpower-feat"><i class="fas fa-check-circle"></i> PLC / SCADA Programmers</div>
+                    <div class="manpower-feat"><i class="fas fa-check-circle"></i> Instrumentation Technicians</div>
+                    <div class="manpower-feat"><i class="fas fa-check-circle"></i> Protection Relay Engineers</div>
+                    <div class="manpower-feat"><i class="fas fa-check-circle"></i> Project Supervisors</div>
+                </div>
+                <a href="#contact" class="btn-primary" style="margin-top:30px; display:inline-flex;"><i class="fas fa-paper-plane"></i> Hire Personnel</a>
+            </div>
+            <div class="manpower-right">
+                <div class="manpower-stat"><div class="num">50+</div><div class="label">Engineers Available</div></div>
+                <div class="manpower-stat"><div class="num">24/7</div><div class="label">Deployment Support</div></div>
+                <div class="manpower-stat"><div class="num">5+</div><div class="label">Years Avg Experience</div></div>
+                <div class="manpower-stat"><div class="num">Global</div><div class="label">Worldwide Coverage</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-left">
+                <div class="section-label" style="text-align:left;">About LURAAX</div>
+                <h2>Engineering Trust, <span>Delivering Excellence</span></h2>
+                <p>LURAAX is a team of senior instrumentation, automation, and substation engineers with over a decade of experience delivering industrial control solutions across Substation automation, Oil & Gas, Water Treatment, and Paint Industries.</p>
+                <p>We combine deep technical expertise with a commitment to quality, safety, and on-time delivery. Whether you need a complete control system design or specialized manpower for your project, we deliver reliable solutions that keep your operations running.</p>
+            </div>
+            <div class="about-right">
+                <div class="about-stat"><div class="num">10+</div><div class="label">Years Experience</div></div>
+                <div class="about-stat"><div class="num">50+</div><div class="label">Projects Completed</div></div>
+                <div class="about-stat"><div class="num">8</div><div class="label">Industry Verticals</div></div>
+                <div class="about-stat"><div class="num">100%</div><div class="label">Client Satisfaction</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+    <div class="container">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Let's Discuss Your <span style="color:#f04c4c;">Project</span></h2>
+        <p class="section-sub">Reach out for a free consultation. We respond within 24 hours.</p>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <div class="contact-item">
+                    <div class="icon"><i class="fas fa-envelope"></i></div>
+                    <div class="text"><h4>Email</h4><p>mohammed@luraax.com</p></div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon"><i class="fas fa-phone"></i></div>
+                    <div class="text"><h4>Phone</h4><p>+91 7010259559</p></div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="text"><h4>Location</h4><p>Chennai, India</p></div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon"><i class="fas fa-globe"></i></div>
+                    <div class="text"><h4>Availability</h4><p>Remote & On-site Worldwide</p></div>
+                </div>
+            </div>
+            <form class="contact-form">
+                <div class="form-row">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                </div>
+                <input type="text" placeholder="Subject">
+                <select>
+                    <option value="">Service Required</option>
+                    <option>PLC Programming</option>
+                    <option>SCADA / HMI</option>
+                    <option>DCS Engineering</option>
+                    <option>Substation Automation</option>
+                    <option>Manpower Supply</option>
+                    <option>Commissioning & Support</option>
+                    <option>Other</option>
+                </select>
+                <textarea placeholder="Tell us about your project..." required></textarea>
+                <button type="submit" class="btn-primary" style="width:100%; justify-content:center;"><i class="fas fa-paper-plane"></i> Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3><span>LUR</span>AAX</h3>
+                <p>Automation & Instrumentation engineering solutions worldwide. Substation automation, industrial control systems, and technical manpower supply.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#expertise">Expertise</a>
+                <a href="#services">Services</a>
+                <a href="#manpower">Manpower</a>
+                <a href="#about">About</a>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="#services">PLC Programming</a>
+                <a href="#services">SCADA / HMI</a>
+                <a href="#services">Substation Automation</a>
+                <a href="#manpower">Manpower Supply</a>
+                <a href="#services">Commissioning</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="mailto:mohammed@luraax.com">mohammed@luraax.com</a>
+                <a href="tel:+917010259559">+91 7010259559</a>
+                <a>Chennai, India</a>
+                <a>Available Worldwide</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 LURAAX Automation & Instrumentation. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

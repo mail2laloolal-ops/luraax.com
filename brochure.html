@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LURAAX - Company Profile</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a2e; padding: 40px; background: #f5f5f5; }
+        .brochure { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .header { background: linear-gradient(135deg, #0a0a1e, #1a1a4e); color: #fff; padding: 50px; text-align: center; }
+        .header h1 { font-size: 42px; }
+        .header h1 span { color: #f04c4c; }
+        .header p { font-size: 18px; opacity: 0.8; margin-top: 8px; }
+        .section { padding: 36px 50px; border-bottom: 1px solid #eee; }
+        .section:last-child { border-bottom: none; }
+        .section h2 { color: #0a0a1e; font-size: 22px; margin-bottom: 16px; border-left: 4px solid #f04c4c; padding-left: 14px; }
+        .section p { color: #555; line-height: 1.7; font-size: 15px; }
+        .services-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        .services-table td { padding: 10px 14px; border-bottom: 1px solid #eee; font-size: 14px; vertical-align: top; }
+        .services-table td:first-child { font-weight: 600; color: #1a1a2e; width: 180px; }
+        .services-table tr:last-child td { border-bottom: none; }
+        .stats { display: flex; justify-content: space-between; gap: 20px; margin-top: 20px; }
+        .stat { text-align: center; padding: 20px; background: #f8f9fc; border-radius: 12px; flex: 1; }
+        .stat .num { font-size: 32px; font-weight: 800; color: #f04c4c; }
+        .stat .label { color: #888; font-size: 13px; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+        .contact-table { width: 100%; }
+        .contact-table td { padding: 8px 0; font-size: 15px; }
+        .contact-table td:first-child { font-weight: 600; width: 120px; color: #0a0a1e; }
+        .footer { background: #0a0a1e; color: rgba(255,255,255,0.6); text-align: center; padding: 24px; font-size: 13px; }
+        @media print { body { padding: 0; background: #fff; } .brochure { box-shadow: none; } }
+        @media (max-width: 600px) { .section { padding: 24px; } .stats { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <div class="brochure">
+        <div class="header">
+            <h1><span>LUR</span>AAX</h1>
+            <p>Automation & Instrumentation Engineering</p>
+        </div>
+
+        <div class="section">
+            <h2>Who We Are</h2>
+            <p>LURAAX is a team of senior instrumentation, automation, and substation engineers with 10+ years of experience delivering industrial control solutions across Substation automation, Oil & Gas, Water Treatment, and Paint Industries. We provide end-to-end engineering from concept design through commissioning, plus skilled manpower supply for projects worldwide.</p>
+        </div>
+
+        <div class="section">
+            <h2>Our Services</h2>
+            <table class="services-table">
+                <tr><td>PLC Programming</td><td>Siemens, Allen Bradley, Mitsubishi, Schneider, Omron — TIA Portal, Step 7, RSLogix/Studio 5000, GX Works</td></tr>
+                <tr><td>SCADA / HMI</td><td>WinCC, FactoryTalk, Ignition, Wonderware — screens, alarms, trending, reporting, remote access</td></tr>
+                <tr><td>DCS Engineering</td><td>Emerson DeltaV, Honeywell Experion, Yokogawa CENTUM VP — configuration, migration, support</td></tr>
+                <tr><td>Substation Automation</td><td>IEC 61850, RTU/SCADA, protection relays (Siemens, ABB), bay controllers, substation HMI</td></tr>
+                <tr><td>Instrumentation Design</td><td>Loop diagrams, datasheets, IO lists, cable schedules, hook-ups — ISA standards</td></tr>
+                <tr><td>Control Panel Design</td><td>Layout, schematics, wiring diagrams, BOM — UL/IEC/ATEX</td></tr>
+                <tr><td>Process Control Tuning</td><td>PID tuning, loop optimization, APC, MPC</td></tr>
+                <tr><td>Industrial Networking</td><td>Profibus, Modbus, Ethernet/IP, OPC UA, MQTT</td></tr>
+                <tr><td>Commissioning</td><td>FAT, SAT, loop checking, site startup, operator training</td></tr>
+                <tr><td>Manpower Supply</td><td>Substation testing engineers, PLC programmers, instrumentation technicians — short/long term worldwide</td></tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Industries</h2>
+            <table class="services-table">
+                <tr><td>Substation / Power</td><td>IEC 61850 automation, SCADA, protection relays, RTU, energy management</td></tr>
+                <tr><td>Oil & Gas</td><td>Pipeline SCADA, tank farm automation, BMS, fire & gas, wellhead control</td></tr>
+                <tr><td>Water Treatment</td><td>WTP/WWTP automation, pump control, chemical dosing, telemetry</td></tr>
+                <tr><td>Paint Industries</td><td>Batch processing, mixing, conveyor, oven control, material handling</td></tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Why LURAAX?</h2>
+            <div class="stats">
+                <div class="stat"><div class="num">10+</div><div class="label">Years</div></div>
+                <div class="stat"><div class="num">50+</div><div class="label">Projects</div></div>
+                <div class="stat"><div class="num">8</div><div class="label">Industries</div></div>
+                <div class="stat"><div class="num">50+</div><div class="label">Engineers</div></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Contact Us</h2>
+            <table class="contact-table">
+                <tr><td>Email</td><td>mohammed@luraax.com</td></tr>
+                <tr><td>Phone</td><td>+91 7010259559</td></tr>
+                <tr><td>Location</td><td>Chennai, India</td></tr>
+                <tr><td>Availability</td><td>Remote & On-site Worldwide</td></tr>
+                <tr><td>Web</td><td>luraax.com</td></tr>
+            </table>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 LURAAX Automation & Instrumentation. All rights reserved.
+        </div>
+    </div>
+</body>
+</html>
